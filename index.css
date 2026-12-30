@@ -7,6 +7,12 @@ body{background:#fff;color:var(--color-ink);font-family:var(--font-sans);-webkit
 .display{font-size:clamp(3rem,10vw,8.5rem);line-height:.98;letter-spacing:-.045em;font-weight:600}
 .title{font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.08;letter-spacing:-.03em;font-weight:600}
 .lead{font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.5;max-width:38rem}
+.display{font-size:clamp(2.75rem,7vw,5.5rem)}
+.pill{display:inline-block;border-radius:99px;padding:.6rem 1.35rem}
+.shelf{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:2rem;padding:.5rem max(1.25rem,calc((100vw - 80rem)/2 + 3rem)) 2rem;scroll-padding-inline:max(1.25rem,calc((100vw - 80rem)/2 + 3rem))}
+.card{flex:0 0 min(80vw,23rem);height:30rem;display:flex;flex-direction:column;overflow:hidden;border-radius:18px;scroll-snap-align:start;transition:transform .3s}
+.card:hover{transform:scale(1.01)}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:32rem;padding:3.5rem 1.5rem;overflow:hidden}
 .page{animation:in .5s ease both}
 @keyframes in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page{animation:none}*{transition:none!important}}

@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Gallery, Grid, Links, Media } from "./components";
+import { Gallery, Grid, Links, Media, Shelf } from "./components";
 import { about, journal, site, timeline } from "./site";
 import { projects } from "./projects";
 
@@ -25,31 +25,45 @@ function Page({ title, intro, children }: { title: string; intro: string; childr
   );
 }
 
-function Section({ title, to, children }: { title: string; to: string; children: ReactNode }) {
-  return (
-    <section className="wrap py-20 md:py-32">
-      <div className="mb-12 flex flex-wrap items-baseline justify-between gap-4">
-        <h2 className="title">{title}</h2>
-        <Link to={to} className="text-accent hover:underline">View {title}</Link>
-      </div>
-      {children}
-    </section>
-  );
+function Heading({ title, note }: { title: string; note: string }) {
+  return <h2 className="wrap title">{title}. <span className="text-muted">{note}</span></h2>;
 }
 
 export function Home() {
   useMeta("Portfolio", site.role);
   return (
     <>
-      <section className="wrap flex min-h-[80svh] flex-col justify-center py-20">
-        <h1 lang="tr" className="display">Merhaba,<br />ben Enes.</h1>
-        <p lang="tr" className="lead mt-10">Fikirleri tasarıma, tasarımı deneyime dönüştürüyorum.</p>
+      <section className="px-6 pb-16 pt-24 text-center md:pt-32">
+        <h1 lang="tr" className="display">Merhaba, ben Enes.</h1>
+        <p lang="tr" className="lead mx-auto mt-6">Fikirleri tasarıma, tasarımı deneyime dönüştürüyorum.</p>
         <p className="mt-3 text-muted">{site.role}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <Link to="/works" className="pill bg-accent text-white">View works</Link>
+          <Link to="/contact" className="pill border border-accent text-accent">Contact me</Link>
+        </div>
       </section>
-      <Section title="Selected Works" to="/works"><Grid items={works.slice(0, 4)} /></Section>
-      <div className="bg-soft"><Section title="Concept Lab" to="/lab"><Grid items={lab.slice(0, 2)} lab /></Section></div>
-      <Section title="About Me" to="/about"><p className="title max-w-4xl">{about.intro}</p></Section>
-      <Section title="Contact" to="/contact"><Links /></Section>
+      <div className="bg-soft py-20">
+        <Heading title="Selected works" note="Sample projects, for now." />
+        <Shelf items={works} />
+      </div>
+      <div className="py-20">
+        <Heading title="Concept Lab" note="Ideas without a client." />
+        <div className="mt-10 grid gap-3 px-3 md:grid-cols-2">
+          {lab.map((p, i) => (
+            <Link key={p.slug} to={`/project/${p.slug}`} className={`tile ${i % 3 === 0 ? "bg-black text-white" : "bg-soft"}`}>
+              <h3 className="title">{p.title}</h3>
+              <p className="mt-2 text-lg">{p.summary}</p>
+              <span className="pill mt-5 bg-accent text-white">Learn more</span>
+              {p.cover && <img src={p.cover} alt="" loading="lazy" className="mt-8 min-h-0 w-full flex-1 object-contain" />}
+            </Link>
+          ))}
+        </div>
+      </div>
+      <section className="bg-soft py-24 text-center">
+        <p className="title mx-auto max-w-3xl px-6">{about.intro}</p>
+        <Link to="/about" className="mt-8 inline-block text-accent hover:underline">More about me</Link>
+      </section>
+      <section className="wrap py-20"><Links /></section>
     </>
   );
 }

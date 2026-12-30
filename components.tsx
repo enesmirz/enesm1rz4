@@ -11,11 +11,11 @@ export function Header() {
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
   return (
-    <header className="sticky top-0 z-10 border-b border-line/60 bg-white/85 backdrop-blur">
-      <div className="wrap flex h-14 items-center justify-between">
+    <header className="sticky top-0 z-10 border-b border-line/60 bg-[#fbfbfd]/80 backdrop-blur-xl backdrop-saturate-150">
+      <div className="wrap flex h-12 items-center justify-between">
         <Link to="/" className="font-semibold tracking-tight">{site.name}</Link>
         <button className="md:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">{open ? <X /> : <Menu />}</button>
-        <nav className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-14 flex-col gap-5 border-b border-line bg-white p-6 text-sm md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0`}>
+        <nav className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-12 flex-col gap-5 border-b border-line bg-white p-6 text-base md:gap-8 md:text-xs md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0`}>
           {nav.map(([label, to]) => (
             <NavLink key={to} to={to} className={({ isActive }) => `transition-colors hover:text-accent ${isActive ? "text-ink" : "text-muted"}`}>{label}</NavLink>
           ))}
@@ -51,6 +51,24 @@ export function Grid({ items, lab = false }: { items: Project[]; lab?: boolean }
           </Link>
         );
       })}
+    </div>
+  );
+}
+
+// Apple Store style row: swipe or scroll sideways
+export function Shelf({ items }: { items: Project[] }) {
+  return (
+    <div className="shelf">
+      {items.map((p, i) => (
+        <Link key={p.slug} to={`/project/${p.slug}`} className={`group card ${i % 3 === 1 ? "bg-black text-white" : "bg-white text-ink"}`}>
+          <div className="p-7">
+            <h3 className="text-2xl font-semibold tracking-tight">{p.title}</h3>
+            <p className="mt-2">{p.summary}</p>
+            <p className="mt-2 text-sm text-muted">{p.category}, {p.year}. {p.type}</p>
+          </div>
+          {p.cover && <img src={p.cover} alt={p.title} loading="lazy" className="min-h-0 flex-1 object-cover transition duration-700 group-hover:scale-[1.03]" />}
+        </Link>
+      ))}
     </div>
   );
 }
