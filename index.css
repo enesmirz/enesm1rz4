@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@theme { --color-ink:#1D1D1F; --color-muted:#86868B; --color-soft:#F5F5F7; --color-line:#D2D2D7; --color-accent:#0071E3; --font-sans:Inter,-apple-system,"SF Pro Display",sans-serif; }
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--color-ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
+.wrap{max-width:80rem;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.display{font-size:clamp(3rem,10vw,8.5rem);line-height:.98;letter-spacing:-.045em;font-weight:600}
+.title{font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.08;letter-spacing:-.03em;font-weight:600}
+.lead{font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.5;max-width:38rem}
+.page{animation:in .5s ease both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page{animation:none}*{transition:none!important}}
