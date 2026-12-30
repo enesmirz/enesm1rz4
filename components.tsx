@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { site } from "./site";
+import { lang, switchLang, t } from "./lang";
 import type { Project } from "./projects";
 
-const nav = [["Works", "/works"], ["Concept Lab", "/lab"], ["About", "/about"], ["Experience", "/experience"], ["Beyond Design", "/beyond"], ["Contact", "/contact"]];
+const nav = [[t("İşler", "Works"), "/works"], [t("Hakkımda", "About"), "/about"], [t("Eğitim", "Education"), "/experience"], [t("İletişim", "Contact"), "/contact"]];
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -19,6 +20,7 @@ export function Header() {
           {nav.map(([label, to]) => (
             <NavLink key={to} to={to} className={({ isActive }) => `transition-colors hover:text-accent ${isActive ? "text-ink" : "text-muted"}`}>{label}</NavLink>
           ))}
+          <button onClick={switchLang} className="text-left text-accent">{lang === "tr" ? "English" : "Türkçe"}</button>
         </nav>
       </div>
     </header>
@@ -94,7 +96,7 @@ export function Links() {
           {l.url ? (
             <a href={l.url} target={l.url.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="flex justify-between py-6 text-2xl hover:text-accent">{l.label}<ArrowUpRight /></a>
           ) : (
-            <span className="flex justify-between py-6 text-2xl">{l.label}<span className="text-base text-muted">Coming soon</span></span>
+            <span className="flex justify-between py-6 text-2xl">{l.label}<span className="text-base text-muted">{t("Yakında", "Coming soon")}</span></span>
           )}
         </li>
       ))}

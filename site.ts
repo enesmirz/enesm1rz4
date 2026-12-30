@@ -1,32 +1,30 @@
-// Edit your personal information here. Text in [brackets] is waiting for you.
+import { t } from "./lang";
+
 export const site = {
   name: "Enes Mirza Bozan",
-  role: "Visual Communication Designer & Digital Creative.",
-  location: "Türkiye",
-  email: "", // e.g. "you@example.com"
-  socials: [ // paste full https:// addresses
-    { label: "Instagram", url: "" },
-    { label: "LinkedIn", url: "" },
-    { label: "Behance", url: "" },
+  role: t("Görsel İletişim Tasarımı Öğrencisi", "Visual Communication Design Student"),
+  location: t("Türkiye", "Türkiye"),
+  email: "enesmirzabozan@gmail.com",
+  socials: [
+    { label: "Instagram", url: "https://www.instagram.com/enesm1rz4/" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/enes-mirza-bozan-55057122b/" },
   ],
 };
 export const about = {
-  intro: "I’m a second-year Visual Communication Design student, building my skills one project at a time.",
+  intro: t("Düzce Üniversitesi’nde Görsel İletişim Tasarımı okuyorum.", "I study Visual Communication Design at Düzce University."),
   sections: [
-    ["Education", "Visual Communication Design, 2nd year. [University name and start year]"],
-    ["Creative interests", "Graphic design, branding, web and UI/UX, motion, photography, creative direction and digital experiences."],
-    ["Design philosophy", "[In your own words: what makes a design good?]"],
-    ["Learning now", "[What are you studying or practising this term?]"],
-    ["Skills and software", "[List only the skills and tools you really use]"],
+    [t("Tasarım anlayışım", "Design philosophy"), t("Sadelik ve estetik.", "Simplicity and aesthetics.")],
+    [t("Şu sıralar", "Learning now"), t("Yapay zeka destekli web tasarımı.", "AI-assisted web design.")],
+    [t("Programlar", "Software"), "Adobe Illustrator, Adobe Photoshop, Canva, CapCut"],
+    [t("Tasarım", "Design"), t("Logo, afiş, kurumsal kimlik, görsel düzenleme, 3 boyutlu çizim", "Logos, posters, corporate identity, image editing, 3D drawing")],
+    [t("Fotoğraf ve video", "Photo and video"), t("Fotoğrafçılık, video çekim teknikleri, video editleme", "Photography, filming techniques, video editing")],
+    [t("Dijital pazarlama", "Digital marketing"), t("Sosyal medya, reklamcılık, Meta Reklamları, Google Ads", "Social media, advertising, Meta Ads, Google Ads")],
+    [t("Yapay zeka", "AI"), t("Yapay zeka destekli uygulama ve oyun tasarımı", "AI-assisted app and game design")],
   ],
 };
 export const timeline = [
-  { group: "Education", text: "Visual Communication Design, 2nd year. [University, dates]" },
-  { group: "University projects", text: "[Course, project, what you did]" },
-  { group: "Internships", text: "[Add when you have one]" },
-  { group: "Professional experience", text: "[Add when you have it]" },
-  { group: "Collaborations", text: "[Who, what, when]" },
-  { group: "Next milestones", text: "[A goal you’re working towards]" },
+  { group: t("Düzce Üniversitesi", "Düzce University"), text: t("Görsel İletişim Tasarımı, 2025–2029", "Visual Communication Design, 2025–2029") },
+  { group: "Cahit Elginkan Anadolu Lisesi", text: "2020–2024" },
 ];
 // Put photos in the main folder and set image: "photo.jpg"
 export const journal: { title: string; note: string; image?: string }[] = [
