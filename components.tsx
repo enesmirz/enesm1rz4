@@ -5,7 +5,7 @@ import { site } from "./site";
 import { lang, switchLang, t } from "./lang";
 import type { Project } from "./projects";
 
-const nav = [[t("İşler", "Works"), "/works"], ["Concept Lab", "/lab"], [t("Hakkımda", "About"), "/about"], [t("Eğitim", "Education"), "/experience"], [t("İletişim", "Contact"), "/contact"]];
+const nav = [[t("Portfolyom", "Portfolio"), "/works"], [t("Deneme Atölyesi", "Experiment Studio"), "/lab"], [t("Hakkımda", "About"), "/about"], [t("Eğitim", "Education"), "/experience"], [t("İletişim", "Contact"), "/contact"]];
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -29,7 +29,7 @@ export function Header() {
 
 export function Media({ src, label, ratio = "aspect-[4/3]", dark = false }: { src?: string; label: string; ratio?: string; dark?: boolean }) {
   return (
-    <div className={`${ratio} overflow-hidden ${dark ? "bg-ink text-white" : "bg-soft text-ink"}`}>
+    <div className={`${ratio} overflow-hidden ${dark ? "bg-lav text-ink" : "bg-soft text-ink"}`}>
       {src ? (
         <img src={src} alt={label} loading="lazy" decoding="async" className="size-full object-cover transition duration-700 group-hover:scale-[1.03]" />
       ) : (
@@ -48,7 +48,7 @@ export function Grid({ items, lab = false }: { items: Project[]; lab?: boolean }
           <Link key={p.slug} to={`/project/${p.slug}`} className={`group ${lab ? (wide ? "md:col-span-7" : "md:col-span-5") : "md:col-span-6"}`}>
             <Media src={p.cover} label={p.title} dark={lab && i % 3 === 0} ratio={lab ? "aspect-[4/5]" : "aspect-[4/3]"} />
             <h3 className="mt-4 text-xl font-semibold group-hover:text-accent">{p.title}</h3>
-            <p className="text-muted">{p.category}, {p.year}. {p.type}</p>
+            <p className="text-muted">{p.category}{p.year ? `, ${p.year}` : ""}. {p.type}</p>
             <p className="mt-1">{p.summary}</p>
           </Link>
         );
@@ -62,11 +62,11 @@ export function Shelf({ items }: { items: Project[] }) {
   return (
     <div className="shelf">
       {items.map((p, i) => (
-        <Link key={p.slug} to={`/project/${p.slug}`} className={`group card ${i % 3 === 1 ? "bg-black text-white" : "bg-white text-ink"}`}>
+        <Link key={p.slug} to={`/project/${p.slug}`} className={`group card ${["bg-beige","bg-lav","bg-sky"][i % 3]} text-ink`}>
           <div className="p-7">
             <h3 className="text-2xl font-semibold tracking-tight">{p.title}</h3>
             <p className="mt-2">{p.summary}</p>
-            <p className="mt-2 text-sm text-muted">{p.category}, {p.year}. {p.type}</p>
+            <p className="mt-2 text-sm text-muted">{p.category}{p.year ? `, ${p.year}` : ""}. {p.type}</p>
           </div>
           {p.cover && <img src={p.cover} alt={p.title} loading="lazy" className="min-h-0 flex-1 object-cover transition duration-700 group-hover:scale-[1.03]" />}
         </Link>

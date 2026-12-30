@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@theme { --color-ink:#1D1D1F; --color-muted:#86868B; --color-soft:#F5F5F7; --color-line:#D2D2D7; --color-accent:#0071E3; --font-sans:Inter,-apple-system,"SF Pro Display",sans-serif; }
+@theme { --color-ink:#1D1D1F; --color-muted:#86868B; --color-soft:#F5F5F7; --color-beige:#F1EBE0; --color-lav:#E9E6F4; --color-sky:#E3EEF8; --color-fog:#ECEDF0; --color-line:#D2D2D7; --color-accent:#0071E3; --font-sans:Inter,-apple-system,"SF Pro Display",sans-serif; }
 html{scroll-behavior:smooth}
 body{background:#fff;color:var(--color-ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 :focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
