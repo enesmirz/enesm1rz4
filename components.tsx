@@ -5,7 +5,7 @@ import { site } from "./site";
 import { lang, switchLang, t } from "./lang";
 import type { Project } from "./projects";
 
-const nav = [[t("İşler", "Works"), "/works"], [t("Hakkımda", "About"), "/about"], [t("Eğitim", "Education"), "/experience"], [t("İletişim", "Contact"), "/contact"]];
+const nav = [[t("İşler", "Works"), "/works"], ["Concept Lab", "/lab"], [t("Hakkımda", "About"), "/about"], [t("Eğitim", "Education"), "/experience"], [t("İletişim", "Contact"), "/contact"]];
 
 export function Header() {
   const [open, setOpen] = useState(false);

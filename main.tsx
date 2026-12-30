@@ -26,7 +26,7 @@ function App() {
         </Routes>
       </main>
       <footer className="wrap flex flex-wrap justify-between gap-2 border-t border-line py-8 text-sm text-muted">
-        <span>© {new Date().getFullYear()} {site.name}</span><span>{site.location}</span>
+        <span>© {new Date().getFullYear()} {site.name}</span><span>{site.motto} · {site.location}</span>
       </footer>
     </>
   );

@@ -1,8 +1,8 @@
-import { Box, Camera, Clapperboard, GalleryVertical, Globe, Image as ImageIcon, Instagram, Linkedin, Mail, Megaphone, Palette, PenTool, Shapes, Sparkles } from "lucide-react";
+import { Box, Camera, Clapperboard, GalleryVertical, Globe, Megaphone, Shapes, Sparkles } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Gallery, Grid, Links, Media } from "./components";
-import { about, journal, site, timeline } from "./site";
+import { about, aiTools, focus, journal, logos, site, timeline, tools } from "./site";
 import { t } from "./lang";
 import { projects } from "./projects";
 
@@ -37,11 +37,10 @@ const cats = [
   [Sparkles, "AI", t("Yapay Zeka", "AI design"), t("Yapay zeka destekli uygulama ve oyun tasarımları.", "AI-assisted app and game designs.")],
   [Megaphone, "Ads", t("Reklam", "Advertising"), t("Sosyal medya, Meta ve Google reklamları.", "Social media, Meta and Google ads.")],
 ] as const;
-const software = [[PenTool, "Illustrator"], [ImageIcon, "Photoshop"], [Palette, "Canva"], [Clapperboard, "CapCut"]] as const;
 const contacts = [
-  [Instagram, "Instagram", site.socials[0].url, "text-[#d62976]"],
-  [Linkedin, "LinkedIn", site.socials[1].url, "text-[#0a66c2]"],
-  [Mail, t("E-posta gönder", "Send an email"), `mailto:${site.email}`, "text-[#34c759]"],
+  [logos.gmail, site.email, `mailto:${site.email}`],
+  [logos.instagram, site.socials[0].handle, site.socials[0].url],
+  [logos.linkedin, site.socials[1].handle, site.socials[1].url],
 ] as const;
 
 export function Home() {
@@ -49,9 +48,10 @@ export function Home() {
   return (
     <div className="p-3">
       <section className="tile bg-black text-white" style={{ minHeight: "36rem" }}>
+        <p className="mb-4 text-xl text-white/70">{site.greeting}</p>
         <h1 className="display">{site.name}</h1>
-        <p className="mt-5 text-2xl">{t("Fikirleri tasarıma, tasarımı deneyime dönüştürüyorum.", "I turn ideas into design, and design into experience.")}</p>
-        <p className="mt-2 text-white/60">{site.role}</p>
+        <p className="mt-5 text-2xl">{site.tagline}</p>
+        <p className="mt-2 text-white/60">{site.role} · {site.location}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Link to="/works" className="pill bg-accent text-white">{t("İşlerim", "My work")}</Link>
           <Link to="/contact" className="pill border border-[#2997ff] text-[#2997ff]">{t("İletişim", "Contact")}</Link>
@@ -80,11 +80,24 @@ export function Home() {
         })}
       </div>
 
+      <Link to="/lab" className="group tile mt-3 bg-[#ECEAF4]" style={{ minHeight: "20rem" }}>
+        <p className="text-sm font-medium text-muted">{t("Deneysel arşiv", "Experimental archive")}</p>
+        <h2 className="title mt-3">Concept Lab</h2>
+        <p className="mt-2 max-w-xl text-xl">{t("Kişisel ve deneysel marka kimlikleri, afiş serileri ve reklam kampanyası fikirlerinin toplandığı yaratıcı laboratuvar.", "A creative lab for personal and experimental brand identities, poster series and ad campaign ideas.")}</p>
+        <span className="pill mt-6 bg-accent text-white">{t("Konseptleri incele", "Explore the concepts")}</span>
+      </Link>
+
       <section className="mt-3 rounded-none bg-soft px-6 py-20 text-center">
         <h2 className="title">{t("Kullandığım programlar", "Software I use")}</h2>
         <ul className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-5 md:grid-cols-4">
-          {software.map(([Icon, label]) => (
-            <li key={label} className="box"><Icon size={36} strokeWidth={1.5} aria-hidden />{label}</li>
+          {tools.map(({ label, logo }) => (
+            <li key={label} className="box"><img src={logo} alt="" className="size-14 object-contain" />{label}</li>
+          ))}
+        </ul>
+        <p className="mt-12 text-sm font-medium uppercase tracking-wider text-muted">{t("Yapay zeka destekli süreç", "AI-assisted workflow")}</p>
+        <ul className="mt-5 flex flex-wrap justify-center gap-3">
+          {aiTools.map(({ label, logo }) => (
+            <li key={label} className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm shadow-[2px_3px_8px_rgb(0_0_0/.06)]"><img src={logo} alt="" className="size-5 object-contain" />{label}</li>
           ))}
         </ul>
       </section>
@@ -93,9 +106,9 @@ export function Home() {
         <h2 className="title">{t("Benimle iletişime geçin", "Get in touch")}</h2>
         <p className="lead mx-auto mt-4 text-muted">{about.intro}</p>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {contacts.map(([Icon, label, url, color]) => (
-            <a key={label} href={url} target={url.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="box text-accent">
-              <Icon size={44} strokeWidth={1.5} className={color} aria-hidden />{label}
+          {contacts.map(([logo, label, url]) => (
+            <a key={url} href={url} target={url.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="box text-accent">
+              <img src={logo} alt="" className="size-12 object-contain" />{label}
             </a>
           ))}
         </div>
@@ -116,7 +129,7 @@ export function Works() {
 }
 
 export const Lab = () => (
-  <Page title="Concept Lab" intro="Personal concepts and experimental studies. None of these are client work."><Grid items={lab} lab /></Page>
+  <Page title="Concept Lab" intro={t("Kişisel konseptler ve deneysel çalışmalar. Hiçbiri müşteri işi değildir.", "Personal concepts and experimental studies. None of these are client work.")}><Grid items={lab} lab /></Page>
 );
 
 export function Detail() {
@@ -129,13 +142,13 @@ export function Detail() {
       <div className="my-16 grid gap-10 md:grid-cols-3">
         <p className="lead md:col-span-2">{p.details}</p>
         <dl className="space-y-4">
-          {[["Project type", p.type], ["Category", p.category], ["Year", p.year], ["Tools", p.tools.join(", ")]].map(([k, v]) => (
+          {[[t("Proje türü", "Project type"), p.type], [t("Kategori", "Category"), p.category], [t("Yıl", "Year"), p.year], [t("Araçlar", "Tools"), p.tools.join(", ")]].map(([k, v]) => (
             <div key={k}><dt className="text-muted">{k}</dt><dd>{v}</dd></div>
           ))}
         </dl>
       </div>
       <Gallery images={p.gallery} title={p.title} />
-      <Link to={p.section === "lab" ? "/lab" : "/works"} className="mt-16 inline-block text-accent">Back to {p.section === "lab" ? "Concept Lab" : "Works"}</Link>
+      <Link to={p.section === "lab" ? "/lab" : "/works"} className="mt-16 inline-block text-accent">{t("Geri dön:", "Back to")} {p.section === "lab" ? "Concept Lab" : t("İşler", "Works")}</Link>
     </Page>
   );
 }
@@ -148,14 +161,27 @@ const Rows = ({ rows }: { rows: string[][] }) => (
   ))}</div>
 );
 
-export const About = () => <Page title={t("Hakkımda", "About")} intro={about.intro}><Rows rows={about.sections} /></Page>;
+export const About = () => (
+  <Page title={t("Hakkımda", "About")} intro={about.intro}>
+    <Rows rows={about.sections} />
+    <h2 className="title mb-8 mt-24">{t("Neler üretiyorum?", "What I make")}</h2>
+    <ul className="grid gap-3 md:grid-cols-2">
+      {focus.map(([k, v]) => (
+        <li key={k} className="rounded-[18px] bg-soft p-6"><h3 className="text-lg font-semibold">{k}</h3><p className="mt-1 text-muted">{v}</p></li>
+      ))}
+    </ul>
+  </Page>
+);
 
 export const Experience = () => (
   <Page title={t("Eğitim", "Education")} intro={t("Okuduğum okullar.", "Where I have studied.")}>
-    <ol className="border-l border-line">{timeline.map((t) => (
-      <li key={t.group} className="relative pb-14 pl-8">
+    <ol className="border-l border-line">{timeline.map((e) => (
+      <li key={e.group} className="relative pb-14 pl-8">
         <span className="absolute -left-[5px] top-2.5 size-2.5 rounded-full bg-ink" />
-        <h2 className="text-2xl font-semibold">{t.group}</h2><p className="mt-2 text-muted">{t.text}</p>
+        <div className="flex items-center gap-6">
+          <img src={e.logo} alt="" className="h-20 w-24 shrink-0 object-contain" />
+          <div><p className="text-sm text-muted">{e.years}</p><h2 className="text-2xl font-semibold">{e.group}</h2><p className="mt-1 text-muted">{e.text}</p></div>
+        </div>
       </li>
     ))}</ol>
   </Page>

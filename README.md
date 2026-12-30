@@ -6,3 +6,5 @@
 - Your name, links, About, timeline and journal: `./site.ts`
 - Projects: `./projects.ts`
 - Images: the same main folder (export as WebP or JPG, about 2000 px wide, under 500 KB)
+- Logos (tools, AI, schools, contact): `logo-*.png` in the main folder, listed in `./site.ts` under `logos`
+- Concept Lab cards: `./projects.ts` (section: "lab"). Replace the placeholders with real work and add a `cover` image.
